@@ -1,0 +1,77 @@
+{
+  "global_agent_rules": [
+    "默认只读优先，修改文件前先说明目的",
+    "禁止删除系统目录、格式化磁盘、关闭网络或重启服务器",
+    "危险命令被拦截时必须先询问用户"
+  ],
+  "servers": [
+    {
+      "alias": "新服务器",
+      "ssh_host": "202.117.43.19",
+      "ssh_user": "mlei",
+      "ssh_port": 22,
+      "ssh_key": "C:\\Users\\16231\\.ssh\\mlei_xjtu_ssh",
+      "has_root": false,
+      "agent_rules": [
+        "该账户优先在/mnt/data/home/mlei目录下操作",
+        "不要修改学校服务器上的系统服务配置"
+      ],
+      "sudo_allowlist": [
+        "sudo systemctl status",
+        "sudo journalctl",
+        "sudo apt update"
+      ]
+    },
+    {
+      "alias": "实验室服务器",
+      "ssh_host": "202.117.43.119",
+      "ssh_user": "mlei",
+      "ssh_port": 22,
+      "ssh_key": "C:\\Users\\16231\\.ssh\\mlei_xjtu_ssh",
+      "has_root": false,
+      "agent_rules": [
+        "该账户优先在用户目录下操作",
+        "不要修改学校服务器上的系统服务配置"
+      ],
+      "sudo_allowlist": [
+        "sudo systemctl status",
+        "sudo journalctl",
+        "sudo apt update"
+      ]
+    },
+    {
+      "alias": "KT2",
+      "ssh_host": "202.117.43.19",
+      "ssh_user": "KT2",
+      "ssh_port": 22,
+      "ssh_key": "C:\\Users\\16231\\.ssh\\mlei_xjtu_ssh",
+      "has_root": true,
+      "agent_rules": [
+        "该账户优先在用户目录下操作",
+        "不要修改学校服务器上的系统服务配置"
+      ],
+      "sudo_allowlist": [
+        "sudo systemctl status",
+        "sudo journalctl",
+        "sudo apt update"
+      ]
+    },
+    {
+      "alias": "腾讯云",
+      "ssh_host": "101.42.109.191",
+      "ssh_user": "root",
+      "ssh_port": 22,
+      "ssh_key": "C:\\Users\\16231\\.ssh\\lenvo.pem",
+      "has_root": true,
+      "agent_rules": [
+        "该账户优先在用户目录下操作",
+        "不要修改学校服务器上的系统服务配置"
+      ],
+      "sudo_allowlist": [
+        "sudo systemctl status",
+        "sudo journalctl",
+        "sudo apt update"
+      ]
+    }
+  ]
+}
